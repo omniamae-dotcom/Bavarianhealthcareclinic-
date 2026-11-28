@@ -102,6 +102,17 @@
       text-align: center;
     }
 
+    header img {
+      cursor: pointer;
+    }
+
+    .header-img-home-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
     .brand-center img {
       height: 44px;
       width: auto;
@@ -115,6 +126,7 @@
       display: flex;
       flex-direction: column;
       line-height: 1.25;
+      text-decoration: none;
     }
 
     .brand-center-text strong {
@@ -177,6 +189,46 @@
       color: var(--de-blue);
     }
 
+    .tabs-bar-wrap {
+      background: var(--soft-bg);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 16px;
+    }
+
+    .tabs-bar {
+      max-width: 980px;
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--de-blue);
+      color: var(--de-blue);
+    }
+
+    .tab-btn.active {
+      background: var(--de-blue);
+      color: var(--white);
+      border-color: var(--de-blue);
+    }
+
     .doctolib-fixed {
       position: fixed;
       right: 0;
@@ -234,15 +286,33 @@
       background: linear-gradient(135deg, var(--de-blue-dark), var(--de-blue));
       color: var(--white);
       border-bottom: 4px solid var(--de-crimson);
-      border-radius: 10px;
-      padding: 24px 20px;
-      text-align: center;
+      border-radius: 14px;
+      overflow: hidden;
       box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
+    }
+
+    .hero-media {
+      background: var(--soft-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .hero-content {
+      padding: 22px 20px;
+      text-align: center;
     }
 
     .hero-banner h1 {
-      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
       font-weight: 800;
       line-height: 1.35;
       margin-bottom: 10px;
@@ -306,32 +376,15 @@
     .spec-card-media {
       background: var(--soft-bg);
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
       overflow: hidden;
-      position: relative;
     }
 
     .spec-card-media img {
       width: 100%;
       height: auto;
       object-fit: contain;
-      display: block;
-    }
-
-    .img-missing-note {
-      display: none;
-      padding: 28px 18px;
-      text-align: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--de-crimson);
-      background: #fff5f6;
-      width: 100%;
-    }
-
-    .img-missing-note.visible {
       display: block;
     }
 
@@ -347,6 +400,168 @@
       font-weight: 700;
       line-height: 1.45;
       color: var(--white);
+    }
+
+    /* سلايدر الجاليري يمين وشمال */
+    .gallery-section {
+      margin: 10px 0 36px;
+      background: var(--de-blue);
+      color: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border-bottom: 4px solid var(--de-crimson);
+    }
+
+    .gallery-head {
+      text-align: center;
+      padding: 20px 16px 14px;
+    }
+
+    .gallery-head h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .gallery-head p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.92rem;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--white);
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      direction: ltr;
+      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      will-change: transform;
+    }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+    }
+
+    .carousel-slide-media {
+      width: 100%;
+      background: var(--soft-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 240px;
+    }
+
+    .carousel-slide-media img {
+      width: 100%;
+      max-height: 520px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .carousel-slide-caption {
+      background: var(--de-blue);
+      color: var(--white);
+      padding: 16px 20px;
+      text-align: center;
+      border-top: 3px solid var(--de-crimson);
+    }
+
+    .carousel-slide-caption h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--white);
+    }
+
+    .carousel-slide-caption p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      z-index: 15;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(16, 53, 99, 0.68);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .carousel-arrow:hover {
+      background: var(--de-crimson);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-arrow.prev {
+      left: 12px;
+    }
+
+    .carousel-arrow.next {
+      right: 12px;
+    }
+
+    .carousel-controls {
+      background: var(--de-blue-dark);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      direction: ltr;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    .carousel-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      direction: ltr;
     }
 
     .section-box {
@@ -704,6 +919,10 @@
       .acc-cards {
         grid-template-columns: 1fr;
       }
+      .carousel-arrow {
+        width: 38px;
+        height: 38px;
+      }
     }
   </style>
 </head>
@@ -730,13 +949,15 @@
         </a>
       </div>
 
-      <a href="#top" class="brand-center">
-        <img id="headerLogo" src="Bavarian_Logo_Emblem_Only_for_LightBG.png" alt="Bavarian Health Care Clinic Logo" />
-        <div class="brand-center-text">
+      <div class="brand-center">
+        <a href="#top" class="header-img-home-link" aria-label="Home">
+          <img id="headerLogo" src="Bavarian_Logo_Vector.svg" alt="Bavarian Health Care Clinic Logo" />
+        </a>
+        <a href="#top" class="brand-center-text">
           <strong data-i18n="clinicTitle">Bavarian Health Care Clinic</strong>
           <span data-i18n="docName">Dr. Abdelrahman Elsharkawy</span>
-        </div>
-      </a>
+        </a>
+      </div>
 
       <div class="header-right">
         <button type="button" class="lang-switch" id="langBtn">EN</button>
@@ -752,96 +973,214 @@
       <ul>
         <li><a href="#top" data-i18n="navHome">الرئيسية</a></li>
         <li><a href="#clinics" data-i18n="navClinics">العيادات التخصصية</a></li>
+        <li><a href="#gallery" data-i18n="navGallery">المعرض</a></li>
         <li><a href="#about" data-i18n="navAbout">السيرة والخبرة</a></li>
         <li><a href="#booking-banner" data-i18n="navBooking">حجز المواعيد</a></li>
         <li><a href="#accreditations" data-i18n="navAcc">الاعتمادات</a></li>
         <li><a href="#closing-info" data-i18n="navContact">العنوان والتواصل</a></li>
       </ul>
     </nav>
+
+    <div class="tabs-bar-wrap" role="tablist" aria-label="Home Tabs">
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="all" data-target="#top" data-i18n="tabAll">الرئيسية</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="clinics" data-target="#clinics" data-i18n="tabClinics">العيادات التخصصية</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="gallery" data-target="#gallery" data-i18n="tabGallery">المعرض</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="about" data-target="#about" data-i18n="tabAbout">السيرة والخبرة</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="booking" data-target="#booking-banner" data-i18n="tabBooking">حجز المواعيد</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="acc" data-target="#accreditations" data-i18n="tabAcc">الاعتمادات</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="contact" data-target="#closing-info" data-i18n="tabContact">التواصل</button>
+      </div>
+    </div>
   </header>
 
   <main id="top">
     <div class="page-wrap">
-      <section class="hero-banner">
-        <h1 data-i18n="heroTitle">رعاية صحية وقلبية متخصصة بمعايير ألمانية</h1>
-        <p data-i18n="heroDesc">Bavarian Health Care Clinic بإشراف د. عبدالرحمن الشرقاوي — متابعة متخصصة لأمراض القلب والباطنة مع إمكانية الاستشارة والمتابعة عن بُعد للحالات المناسبة.</p>
-        <div class="hero-actions">
-          <a href="https://wa.me/201107221974" target="_blank" rel="noopener noreferrer" class="pill-btn pill-white" data-i18n="wa1">واتساب 01107221974</a>
-          <a href="https://wa.me/201107221964" target="_blank" rel="noopener noreferrer" class="pill-btn pill-white" data-i18n="wa2">واتساب 01107221964</a>
-          <a href="https://www.doctolib.de/einzelpraxis/hohenwart/elsharkawy-abdelrahman" target="_blank" rel="noopener noreferrer" class="pill-btn pill-crimson" data-i18n="bookDoctolib">حجز موعد Doctolib</a>
+      <section class="hero-banner" id="hero-section">
+        <div class="hero-media">
+          <img
+            class="lang-img"
+            src="hero-ar.jpg"
+            data-src-ar="hero-ar.jpg"
+            data-src-en="hero-en.jpg"
+            alt="Bavarian Health Care Clinic Hero"
+          />
+        </div>
+        <div class="hero-content">
+          <h1 data-i18n="heroTitle">رعاية صحية وقلبية متخصصة بمعايير ألمانية</h1>
+          <p data-i18n="heroDesc">Bavarian Health Care Clinic بإشراف د. عبدالرحمن الشرقاوي — متابعة متخصصة لأمراض القلب والباطنة مع إمكانية الاستشارة والمتابعة عن بُعد للحالات المناسبة.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/201107221974" target="_blank" rel="noopener noreferrer" class="pill-btn pill-white" data-i18n="wa1">واتساب 01107221974</a>
+            <a href="https://wa.me/201107221964" target="_blank" rel="noopener noreferrer" class="pill-btn pill-white" data-i18n="wa2">واتساب 01107221964</a>
+            <a href="https://www.doctolib.de/einzelpraxis/hohenwart/elsharkawy-abdelrahman" target="_blank" rel="noopener noreferrer" class="pill-btn pill-crimson" data-i18n="bookDoctolib">حجز موعد Doctolib</a>
+          </div>
         </div>
       </section>
 
       <section class="specialty-list" id="clinics">
         <article class="spec-card">
           <div class="spec-card-media">
-            <img class="lang-img" src="05_willkommen_ar.jpg" data-src-ar="05_willkommen_ar.jpg" data-src-en="05_willkommen_en.jpg" alt="Bavarian Health Care Clinic" />
-            <div class="img-missing-note"></div>
+            <img
+              class="lang-img"
+              src="herzinsuffizienz-ar.jpg"
+              data-src-ar="herzinsuffizienz-ar.jpg"
+              data-src-en="herzinsuffizienz-en.jpg"
+              alt="Heart Failure Clinic"
+            />
           </div>
           <div class="spec-card-caption">
-            <h2 data-i18n="c0Caption">الاستقبال والرعاية التخصصية</h2>
+            <h2 data-i18n="c1Caption">عيادة قصور القلب</h2>
           </div>
         </article>
 
         <article class="spec-card">
           <div class="spec-card-media">
-            <img class="lang-img" src="03_herzinsuffizienz_ar.jpg" data-src-ar="03_herzinsuffizienz_ar.jpg" data-src-en="03_herzinsuffizienz_en.jpg" alt="Heart Failure Clinic" />
-            <div class="img-missing-note"></div>
+            <img
+              class="lang-img"
+              src="01_herzgesund_ar.jpg"
+              data-src-ar="01_herzgesund_ar.jpg"
+              data-src-en="01_herzgesund_en.jpg"
+              alt="Heart Health & Prevention"
+            />
           </div>
           <div class="spec-card-caption">
-            <h2 data-i18n="c1Caption">عيادة قصور عضلة القلب</h2>
+            <h2 data-i18n="c2Caption">الوقاية القلبية وصحة القلب</h2>
           </div>
         </article>
 
         <article class="spec-card">
           <div class="spec-card-media">
-            <img class="lang-img" src="07_cholesterin_ar.jpg" data-src-ar="07_cholesterin_ar.jpg" data-src-en="07_cholesterin_en.jpg" alt="Lipid & Cholesterol Care" />
-            <div class="img-missing-note"></div>
+            <img
+              class="lang-img"
+              src="07_cholesterin_ar.jpg"
+              data-src-ar="07_cholesterin_ar.jpg"
+              data-src-en="07_cholesterin_en.jpg"
+              alt="Lipid & Cholesterol Care"
+            />
           </div>
           <div class="spec-card-caption">
-            <h2 data-i18n="c2Caption">عيادة الدهون والكوليسترول</h2>
+            <h2 data-i18n="c3Caption">متابعة الدهون والكوليسترول</h2>
           </div>
         </article>
+      </section>
 
-        <article class="spec-card">
-          <div class="spec-card-media">
-            <img class="lang-img" src="01_herzgesund_ar.jpg" data-src-ar="01_herzgesund_ar.jpg" data-src-en="01_herzgesund_en.jpg" alt="Sports Cardiology" />
-            <div class="img-missing-note"></div>
-          </div>
-          <div class="spec-card-caption">
-            <h2 data-i18n="c3Caption">عيادة القلب الرياضية</h2>
-          </div>
-        </article>
+      <!-- الجاليري بنظام السلايدر يمين وشمال -->
+      <section class="gallery-section" id="gallery" aria-label="Photo Gallery Slider">
+        <div class="gallery-head">
+          <h2 data-i18n="galleryTitle">معرض الصور والفعاليات</h2>
+          <p data-i18n="galleryDesc">اسحبي يميناً أو يساراً للتنقل بين الصور</p>
+        </div>
 
-        <article class="spec-card">
-          <div class="spec-card-media">
-            <img class="lang-img" src="04_herzrhythmus_ar.jpg" data-src-ar="04_herzrhythmus_ar.jpg" data-src-en="04_herzrhythmus_en.jpg" alt="Heart Rhythm Care" />
-            <div class="img-missing-note"></div>
-          </div>
-          <div class="spec-card-caption">
-            <h2 data-i18n="c4Caption">عيادة اضطرابات النبض</h2>
-          </div>
-        </article>
+        <div class="carousel-wrapper" id="galleryCarousel">
+          <button type="button" class="carousel-arrow prev" id="galleryPrev" aria-label="Previous Slide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
 
-        <article class="spec-card">
-          <div class="spec-card-media">
-            <img class="lang-img" src="06_herz_ultraschall_ar.jpg" data-src-ar="06_herz_ultraschall_ar.jpg" data-src-en="06_herz_ultraschall_en.jpg" alt="Echocardiography" />
-            <div class="img-missing-note"></div>
-          </div>
-          <div class="spec-card-caption">
-            <h2 data-i18n="c5Caption">فحص إيكو القلب</h2>
-          </div>
-        </article>
+          <button type="button" class="carousel-arrow next" id="galleryNext" aria-label="Next Slide">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
 
-        <article class="spec-card">
-          <div class="spec-card-media">
-            <img class="lang-img" src="02_belastungs_ekg_ar.jpg" data-src-ar="02_belastungs_ekg_ar.jpg" data-src-en="02_belastungs_ekg_en.jpg" alt="Stress ECG" />
-            <div class="img-missing-note"></div>
+          <div class="carousel-track" id="galleryTrack">
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3642.JPG" data-src-ar="IMG_3642.JPG" data-src-en="IMG_3642.JPG" alt="Dr. Abdelrahman Elsharkawy" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g1Title">د. عبدالرحمن الشرقاوي</h3>
+                <p data-i18n="g1Desc">خبرة سريرية في أمراض القلب والباطنة والوقاية من أمراض الأوعية الدموية.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3643.JPG" data-src-ar="IMG_3643.JPG" data-src-en="IMG_3643.JPG" alt="Lipid & Cholesterol Lecture" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g2Title">محاضرة متابعة الدهون والوقاية القلبية</h3>
+                <p data-i18n="g2Desc">حملات التوعية لخفض الكوليسترول الضار وحماية القلب والأوعية الدموية.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3641.JPG" data-src-ar="IMG_3641.JPG" data-src-en="IMG_3641.JPG" alt="Heart Failure Awareness Session" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g3Title">جلسة توعية حول قصور القلب</h3>
+                <p data-i18n="g3Desc">التشخيص المبكر والمتابعة المنتظمة لتحسين جودة الحياة.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3644.JPG" data-src-ar="IMG_3644.JPG" data-src-en="IMG_3644.JPG" alt="Family Health & Care" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g4Title">رعاية الأسرة والوقاية الصحية</h3>
+                <p data-i18n="g4Desc">فحوصات دورية شاملة وخطط وقائية فردية لكل مريض.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3645.JPG" data-src-ar="IMG_3645.JPG" data-src-en="IMG_3645.JPG" alt="Heart Health Illustration" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g5Title">صحة القلب والشرايين</h3>
+                <p data-i18n="g5Desc">متابعة دقيقة لضغط الدم ونبضات القلب والكوليسترول.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3646.JPG" data-src-ar="IMG_3646.JPG" data-src-en="IMG_3646.JPG" alt="Clinic Activity 6" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g6Title">لقطة من العيادة والأنشطة الطبية</h3>
+                <p data-i18n="g6Desc">تجهيزات طبية حديثة لتشخيص أمراض القلب والباطنة.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="IMG_3647.JPG" data-src-ar="IMG_3647.JPG" data-src-en="IMG_3647.JPG" alt="Clinic Activity 7" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g7Title">متابعة وتوعية صحية متخصصة</h3>
+                <p data-i18n="g7Desc">استشارات طبية متكاملة بمعايير ألمانية.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="08_clinic_inbody.jpg" data-src-ar="08_clinic_inbody.jpg" data-src-en="08_clinic_inbody.jpg" alt="InBody Assessment" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g8Title">فحص وتحليل مكونات الجسم بالعيادة</h3>
+                <p data-i18n="g8Desc">قياس دقيق لنسبة الدهون والكتلة العضلية لدعم خطط الوقاية.</p>
+              </div>
+            </div>
+
+            <div class="carousel-slide">
+              <div class="carousel-slide-media">
+                <img class="lang-img" src="09_clinic_stress_test.jpg" data-src-ar="09_clinic_stress_test.jpg" data-src-en="09_clinic_stress_test.jpg" alt="Cardiac Stress Test" />
+              </div>
+              <div class="carousel-slide-caption">
+                <h3 data-i18n="g9Title">اختبار الجهد القلبي بالعيادة</h3>
+                <p data-i18n="g9Desc">تقييم كفاءة عضلة القلب وضغط الدم أثناء المجهود البدني.</p>
+              </div>
+            </div>
           </div>
-          <div class="spec-card-caption">
-            <h2 data-i18n="c6Caption">فحص رسم القلب بالمجهود</h2>
-          </div>
-        </article>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" id="galleryDots" aria-label="Slide Dots"></div>
+          <span class="carousel-counter" id="galleryCounter">1 / 9</span>
+        </div>
       </section>
 
       <section class="section-box" id="about">
@@ -850,7 +1189,7 @@
         <p data-i18n="aboutP2">منذ بدايته الطبية في القاهرة عام 2005 واستكمال خبرته في المستشفيات الجامعية والمراكز الكبرى في ألمانيا منذ عام 2013، يركز على قصور القلب والدهون واضطرابات النبض والوقاية المبكرة.</p>
       </section>
 
-      <section class="icon-highlights">
+      <section class="icon-highlights" id="highlights">
         <div class="icon-item">
           <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#1b4d89" stroke-width="1.8" aria-hidden="true">
             <path d="M12 21s-6-4.35-9-8.5C.6 9.1 2.2 5 6 5c2.1 0 3.7 1.1 4.5 2.4C11.3 6.1 12.9 5 15 5c3.8 0 5.4 4.1 3 7.5-3 4.15-9 8.5-9 8.5z" />
@@ -913,7 +1252,7 @@
 
       <section class="closing-sheet" id="closing-info">
         <div>
-          <img id="closingLogo" src="Bavarian_Logo_Emblem_Only_for_LightBG.png" alt="Bavarian Health Care Clinic Logo" />
+          <img id="closingLogo" src="Bavarian_Logo_Vector.svg" alt="Bavarian Health Care Clinic Logo" />
           <div class="clinic-name-lg" data-i18n="clinicTitle">Bavarian Health Care Clinic</div>
           <div class="doc-name-lg" data-i18n="docName">Dr. Abdelrahman Elsharkawy</div>
         </div>
@@ -976,11 +1315,34 @@
   </div>
 
   <script>
-    const LOGO_PATH = 'Bavarian_Logo_Emblem_Only_for_LightBG.png';
+    const LOGO_CANDIDATES = [
+      'Bavarian_Logo_Vector.svg',
+      'Bavarian_Logo_White_Background.png'
+    ];
     const DOCTOLIB_URL = 'https://www.doctolib.de/einzelpraxis/hohenwart/elsharkawy-abdelrahman';
 
-    document.getElementById('headerLogo').src = LOGO_PATH;
-    document.getElementById('closingLogo').src = LOGO_PATH;
+    function attachLogoFallbacks(imgEl) {
+      let idx = 0;
+      imgEl.addEventListener('error', () => {
+        idx += 1;
+        if (idx < LOGO_CANDIDATES.length) {
+          imgEl.src = LOGO_CANDIDATES[idx];
+        }
+      });
+      imgEl.src = LOGO_CANDIDATES[0];
+    }
+
+    attachLogoFallbacks(document.getElementById('headerLogo'));
+    attachLogoFallbacks(document.getElementById('closingLogo'));
+
+    document.querySelectorAll('header img').forEach((headerImg) => {
+      headerImg.addEventListener('click', () => {
+        const topEl = document.getElementById('top');
+        if (topEl) {
+          topEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
 
     const doctolibFloatingLink = document.getElementById('doctolibFloatingLink');
     if (doctolibFloatingLink) {
@@ -999,22 +1361,46 @@
         docName: 'Dr. Abdelrahman Elsharkawy',
         navHome: 'الرئيسية',
         navClinics: 'العيادات التخصصية',
+        navGallery: 'المعرض',
         navAbout: 'السيرة والخبرة',
         navBooking: 'حجز المواعيد',
         navAcc: 'الاعتمادات',
         navContact: 'العنوان والتواصل',
+        tabAll: 'الرئيسية',
+        tabClinics: 'العيادات التخصصية',
+        tabGallery: 'المعرض',
+        tabAbout: 'السيرة والخبرة',
+        tabBooking: 'حجز المواعيد',
+        tabAcc: 'الاعتمادات',
+        tabContact: 'التواصل',
         heroTitle: 'رعاية صحية وقلبية متخصصة بمعايير ألمانية',
         heroDesc: 'Bavarian Health Care Clinic بإشراف د. عبدالرحمن الشرقاوي — متابعة متخصصة لأمراض القلب والباطنة مع إمكانية الاستشارة والمتابعة عن بُعد للحالات المناسبة.',
         wa1: 'واتساب 01107221974',
         wa2: 'واتساب 01107221964',
         bookDoctolib: 'حجز موعد Doctolib',
-        c0Caption: 'الاستقبال والرعاية التخصصية',
-        c1Caption: 'عيادة قصور عضلة القلب',
-        c2Caption: 'عيادة الدهون والكوليسترول',
-        c3Caption: 'عيادة القلب الرياضية',
-        c4Caption: 'عيادة اضطرابات النبض',
-        c5Caption: 'فحص إيكو القلب',
-        c6Caption: 'فحص رسم القلب بالمجهود',
+        c1Caption: 'عيادة قصور القلب',
+        c2Caption: 'الوقاية القلبية وصحة القلب',
+        c3Caption: 'متابعة الدهون والكوليسترول',
+        galleryTitle: 'معرض الصور والفعاليات',
+        galleryDesc: 'اسحبي يميناً أو يساراً للتنقل بين الصور',
+        g1Title: 'د. عبدالرحمن الشرقاوي',
+        g1Desc: 'خبرة سريرية في أمراض القلب والباطنة والوقاية من أمراض الأوعية الدموية.',
+        g2Title: 'محاضرة متابعة الدهون والوقاية القلبية',
+        g2Desc: 'حملات التوعية لخفض الكوليسترول الضار وحماية القلب والأوعية الدموية.',
+        g3Title: 'جلسة توعية حول قصور القلب',
+        g3Desc: 'التشخيص المبكر والمتابعة المنتظمة لتحسين جودة الحياة.',
+        g4Title: 'رعاية الأسرة والوقاية الصحية',
+        g4Desc: 'فحوصات دورية شاملة وخطط وقائية فردية لكل مريض.',
+        g5Title: 'صحة القلب والشرايين',
+        g5Desc: 'متابعة دقيقة لضغط الدم ونبضات القلب والكوليسترول.',
+        g6Title: 'لقطة من العيادة والأنشطة الطبية',
+        g6Desc: 'تجهيزات طبية حديثة لتشخيص أمراض القلب والباطنة.',
+        g7Title: 'متابعة وتوعية صحية متخصصة',
+        g7Desc: 'استشارات طبية متكاملة بمعايير ألمانية.',
+        g8Title: 'فحص وتحليل مكونات الجسم بالعيادة',
+        g8Desc: 'قياس دقيق لنسبة الدهون والكتلة العضلية لدعم خطط الوقاية.',
+        g9Title: 'اختبار الجهد القلبي بالعيادة',
+        g9Desc: 'تقييم كفاءة عضلة القلب وضغط الدم أثناء المجهود البدني.',
         aboutTitle: 'أمراض القلب والباطنة بخبرة سريرية',
         aboutP1: 'تقدم Bavarian Health Care Clinic بإشراف د. عبدالرحمن الشرقاوي رعاية طبية متخصصة في أمراض القلب والباطنة، مع إمكانية الاستشارة والمتابعة عن بُعد للحالات المناسبة.',
         aboutP2: 'منذ بدايته الطبية في القاهرة عام 2005 واستكمال خبرته في المستشفيات الجامعية والمراكز الكبرى في ألمانيا منذ عام 2013، يركز على قصور القلب والدهون واضطرابات النبض والوقاية المبكرة.',
@@ -1054,22 +1440,46 @@
         docName: 'Dr. Abdelrahman Elsharkawy',
         navHome: 'Home',
         navClinics: 'Specialized Clinics',
+        navGallery: 'Gallery',
         navAbout: 'Experience',
         navBooking: 'Appointments',
         navAcc: 'Accreditations',
         navContact: 'Address & Contact',
+        tabAll: 'Home',
+        tabClinics: 'Specialized Clinics',
+        tabGallery: 'Gallery',
+        tabAbout: 'Experience',
+        tabBooking: 'Appointments',
+        tabAcc: 'Accreditations',
+        tabContact: 'Contact',
         heroTitle: 'Specialized Cardiac & Internal Medicine Care with German Standards',
         heroDesc: 'Bavarian Health Care Clinic under Dr. Abdelrahman Elsharkawy — dedicated cardiology and internal medicine follow-up, with remote consultation where appropriate.',
         wa1: 'WhatsApp 01107221974',
         wa2: 'WhatsApp 01107221964',
         bookDoctolib: 'Book on Doctolib',
-        c0Caption: 'Clinic Welcome & Care Overview',
         c1Caption: 'Heart Failure Clinic',
-        c2Caption: 'Lipid & Cholesterol Clinic',
-        c3Caption: 'Sports Cardiology Clinic',
-        c4Caption: 'Heart Rhythm Clinic',
-        c5Caption: 'Echocardiography Unit',
-        c6Caption: 'Exercise Stress ECG Unit',
+        c2Caption: 'Heart Health & Prevention',
+        c3Caption: 'Lipid & Cholesterol Care',
+        galleryTitle: 'Photo & Events Gallery',
+        galleryDesc: 'Swipe left or right to browse through photos',
+        g1Title: 'Dr. Abdelrahman Elsharkawy',
+        g1Desc: 'Clinical expertise in cardiology, internal medicine, and cardiovascular prevention.',
+        g2Title: 'Lipid & Cardiovascular Prevention Lecture',
+        g2Desc: 'Awareness campaigns to lower LDL cholesterol and protect the heart and vessels.',
+        g3Title: 'Heart Failure Awareness Session',
+        g3Desc: 'Early diagnosis and regular follow-up to improve quality of life.',
+        g4Title: 'Family Health & Prevention',
+        g4Desc: 'Comprehensive check-ups and individualized prevention plans.',
+        g5Title: 'Heart & Vascular Health',
+        g5Desc: 'Precise monitoring of blood pressure, heart rhythm, and cholesterol.',
+        g6Title: 'Clinic & Medical Activities',
+        g6Desc: 'Modern diagnostic equipment for cardiology and internal medicine.',
+        g7Title: 'Specialized Health Follow-Up',
+        g7Desc: 'Comprehensive medical consultations with German standards.',
+        g8Title: 'InBody Body Composition Assessment',
+        g8Desc: 'Accurate measurement of body fat and muscle mass to support prevention.',
+        g9Title: 'Cardiac Stress Test at the Clinic',
+        g9Desc: 'Evaluating heart muscle performance and blood pressure under physical exertion.',
         aboutTitle: 'Cardiology & Internal Medicine with Clinical Expertise',
         aboutP1: 'Bavarian Health Care Clinic under Dr. Abdelrahman Elsharkawy provides specialized care in cardiology and internal medicine, including remote follow-up where appropriate.',
         aboutP2: 'Beginning in Cairo in 2005 and continuing across university hospitals and major medical centers in Germany since 2013, care focuses on heart failure, lipids, rhythm care, and prevention.',
@@ -1104,46 +1514,34 @@
 
     let lang = 'ar';
     const langBtn = document.getElementById('langBtn');
+    const EXT_VARIANTS = ['.JPG', '.jpg', '.jpeg', '.JPEG', '.png', '.PNG', '.svg'];
 
-    function loadLangImage(img, nextLang) {
-      const arSrc = img.getAttribute('data-src-ar');
-      const enSrc = img.getAttribute('data-src-en');
-      const targetSrc = nextLang === 'en' ? enSrc : arSrc;
-      const note = img.parentElement ? img.parentElement.querySelector('.img-missing-note') : null;
-
-      if (!targetSrc) {
-        img.style.display = 'none';
-        if (note) {
-          note.textContent = nextLang === 'en' ? 'English image file not set' : 'Arabic image file not set';
-          note.classList.add('visible');
-        }
-        return;
+    function tryNextExtensionVariant(img) {
+      if (!img.dataset.variants) {
+        const base = (img.getAttribute('src') || '').replace(/\.[^.]+$/, '');
+        img.dataset.variants = JSON.stringify(EXT_VARIANTS.map((ext) => base + ext));
+        img.dataset.vIdx = '0';
       }
-
-      img.onerror = function handleError() {
-        img.style.display = 'none';
-        if (note) {
-          note.textContent = nextLang === 'en'
-            ? `Missing English image: ${targetSrc}`
-            : `ملف الصورة العربية غير موجود: ${targetSrc}`;
-          note.classList.add('visible');
-        }
-      };
-
-      img.onload = function handleLoad() {
-        img.style.display = 'block';
-        if (note) {
-          note.textContent = '';
-          note.classList.remove('visible');
-        }
-      };
-
-      img.src = targetSrc;
+      const list = JSON.parse(img.dataset.variants);
+      const nextIdx = Number(img.dataset.vIdx || '0') + 1;
+      if (nextIdx < list.length) {
+        img.dataset.vIdx = String(nextIdx);
+        img.src = list[nextIdx];
+      }
     }
+
+    document.querySelectorAll('img.lang-img').forEach((img) => {
+      img.addEventListener('error', () => tryNextExtensionVariant(img));
+    });
 
     function syncLanguageImages(nextLang) {
       document.querySelectorAll('img.lang-img').forEach((img) => {
-        loadLangImage(img, nextLang);
+        const chosen = nextLang === 'en' ? img.getAttribute('data-src-en') : img.getAttribute('data-src-ar');
+        if (chosen) {
+          delete img.dataset.variants;
+          delete img.dataset.vIdx;
+          img.src = chosen;
+        }
       });
     }
 
@@ -1170,6 +1568,125 @@
 
     langBtn.addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar'));
     syncLanguageImages(lang);
+
+    /* منطق السلايدر يمين وشمال للجاليري */
+    (function initGallerySlider() {
+      const track = document.getElementById('galleryTrack');
+      const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+      const prevBtn = document.getElementById('galleryPrev');
+      const nextBtn = document.getElementById('galleryNext');
+      const dotsWrap = document.getElementById('galleryDots');
+      const counterEl = document.getElementById('galleryCounter');
+      const carousel = document.getElementById('galleryCarousel');
+
+      let currentIndex = 0;
+      let autoTimer = null;
+      let touchStartX = 0;
+
+      slides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+        dot.addEventListener('click', () => {
+          goToSlide(idx);
+          restartAuto();
+        });
+        dotsWrap.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsWrap.querySelectorAll('.carousel-dot'));
+
+      function goToSlide(index) {
+        const total = slides.length;
+        currentIndex = ((index % total) + total) % total;
+        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+        counterEl.textContent = `${currentIndex + 1} / ${total}`;
+      }
+
+      function nextSlide() {
+        goToSlide(currentIndex + 1);
+      }
+
+      function prevSlide() {
+        goToSlide(currentIndex - 1);
+      }
+
+      function startAuto() {
+        stopAuto();
+        autoTimer = setInterval(nextSlide, 4500);
+      }
+
+      function stopAuto() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function restartAuto() {
+        startAuto();
+      }
+
+      prevBtn.addEventListener('click', () => {
+        prevSlide();
+        restartAuto();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        nextSlide();
+        restartAuto();
+      });
+
+      carousel.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+        stopAuto();
+      }, { passive: true });
+
+      carousel.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) {
+            nextSlide();
+          } else {
+            prevSlide();
+          }
+        }
+        startAuto();
+      }, { passive: true });
+
+      carousel.addEventListener('mouseenter', stopAuto);
+      carousel.addEventListener('mouseleave', startAuto);
+
+      goToSlide(0);
+      startAuto();
+    })();
+
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const targetSelector = btn.getAttribute('data-target');
+        if (targetSelector) {
+          const targetEl = document.querySelector(targetSelector);
+          if (targetEl) {
+            const headerOffset = document.querySelector('header').offsetHeight + 12;
+            const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+            window.scrollTo({
+              top: Math.max(0, elementPosition - headerOffset),
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
 
     const menuBtn = document.getElementById('menuBtn');
     const navDrawer = document.getElementById('navDrawer');
