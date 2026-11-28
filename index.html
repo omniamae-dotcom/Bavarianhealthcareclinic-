@@ -951,7 +951,7 @@
 
       <div class="brand-center">
         <a href="#top" class="header-img-home-link" aria-label="Home">
-          <img id="headerLogo" src="Bavarian_Logo_Vector.svg" alt="Bavarian Health Care Clinic Logo" />
+          <img id="headerLogo" src="Bavarian_Logo_Emblem_Only_for_LightBG.png" alt="Bavarian Health Care Clinic Logo" />
         </a>
         <a href="#top" class="brand-center-text">
           <strong data-i18n="clinicTitle">Bavarian Health Care Clinic</strong>
@@ -1252,7 +1252,7 @@
 
       <section class="closing-sheet" id="closing-info">
         <div>
-          <img id="closingLogo" src="Bavarian_Logo_Vector.svg" alt="Bavarian Health Care Clinic Logo" />
+          <img id="closingLogo" src="Bavarian_Logo_Emblem_Only_for_LightBG.png" alt="Bavarian Health Care Clinic Logo" />
           <div class="clinic-name-lg" data-i18n="clinicTitle">Bavarian Health Care Clinic</div>
           <div class="doc-name-lg" data-i18n="docName">Dr. Abdelrahman Elsharkawy</div>
         </div>
@@ -1315,25 +1315,11 @@
   </div>
 
   <script>
-    const LOGO_CANDIDATES = [
-      'Bavarian_Logo_Vector.svg',
-      'Bavarian_Logo_White_Background.png'
-    ];
+    const LOGO_PATH = 'Bavarian_Logo_Emblem_Only_for_LightBG.png';
     const DOCTOLIB_URL = 'https://www.doctolib.de/einzelpraxis/hohenwart/elsharkawy-abdelrahman';
 
-    function attachLogoFallbacks(imgEl) {
-      let idx = 0;
-      imgEl.addEventListener('error', () => {
-        idx += 1;
-        if (idx < LOGO_CANDIDATES.length) {
-          imgEl.src = LOGO_CANDIDATES[idx];
-        }
-      });
-      imgEl.src = LOGO_CANDIDATES[0];
-    }
-
-    attachLogoFallbacks(document.getElementById('headerLogo'));
-    attachLogoFallbacks(document.getElementById('closingLogo'));
+    document.getElementById('headerLogo').src = LOGO_PATH;
+    document.getElementById('closingLogo').src = LOGO_PATH;
 
     document.querySelectorAll('header img').forEach((headerImg) => {
       headerImg.addEventListener('click', () => {
@@ -1530,7 +1516,7 @@
       }
     }
 
-    document.querySelectorAll('img.lang-img').forEach((img) => {
+    document.querySelectorAll('img').forEach((img) => {
       img.addEventListener('error', () => tryNextExtensionVariant(img));
     });
 
